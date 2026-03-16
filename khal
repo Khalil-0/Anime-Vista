@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimeVista | Honest Anime Reviews & Analysis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .hero-bg {
+      background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://picsum.photos/id/1015/2000/1200');
+      background-size: cover;
+      background-position: center;
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+    }
+    .neon-text {
+      text-shadow: 0 0 10px rgb(167 139 250);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+
+  <!-- Navbar -->
+  <nav class="bg-black border-b border-violet-500/30 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🌸</span>
+        <h1 class="text-2xl font-bold tracking-tighter neon-text text-white">ANIME<span class="text-violet-400">VISTA</span></h1>
+      </div>
+      <div class="flex gap-8 text-sm font-medium">
+        <a href="#" class="hover:text-violet-400 transition">Home</a>
+        <a href="#" class="hover:text-violet-400 transition">Reviews</a>
+        <a href="#" class="hover:text-violet-400 transition">News</a>
+        <a href="#" class="hover:text-violet-400 transition">Top 10</a>
+        <a href="#" class="hover:text-violet-400 transition">Genres</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <input type="text" placeholder="Search anime or reviews..." 
+               class="bg-zinc-900 border border-zinc-700 rounded-full px-5 py-2 text-sm w-72 focus:outline-none focus:border-violet-500">
+        <button class="bg-violet-600 hover:bg-violet-700 px-6 py-2 rounded-full text-sm font-medium transition">
+          Write a Review
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-bg h-screen flex items-center">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-5xl md:text-6xl font-bold mb-4">Solo Leveling Season 2</h2>
+      <p class="text-xl mb-6 text-violet-300">Is it the best anime of 2025 so far?</p>
+      <div class="flex items-center justify-center gap-6 text-sm mb-8">
+        <span class="bg-emerald-500/20 text-emerald-400 px-4 py-1 rounded-full">9.4/10</span>
+        <span class="text-zinc-400">•</span>
+        <span>By Alex Rivera • March 15, 2025</span>
+      </div>
+      <a href="#" class="inline-block bg-white text-black font-semibold px-10 py-4 rounded-full hover:bg-amber-400 transition text-lg">
+        Read Full Review →
+      </a>
+    </div>
+  </header>
+
+  <!-- Latest Reviews -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold mb-10 flex items-center gap-3">
+      <span>Latest Reviews</span>
+      <div class="h-px flex-1 bg-gradient-to-r from-violet-500 to-transparent"></div>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="reviews-grid">
+      <!-- Reviews will be populated by JavaScript below -->
+    </div>
+  </section>
+
+  <footer class="bg-black py-12 border-t border-zinc-800">
+    <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500 text-sm">
+      <p>AnimeVista is a fan-made review platform. We do not host or stream anime.</p>
+      <p class="mt-2">All reviews are original opinions. Respect copyright.</p>
+    </div>
+  </footer>
+
+  <script>
+    const reviews = [
+      {
+        title: "Solo Leveling Season 2",
+        rating: "9.4",
+        image: "https://picsum.photos/id/1015/600/400",
+        excerpt: "The power fantasy we didn't know we needed. A technical and emotional upgrade from Season 1.",
+        genre: "Action • Fantasy",
+        date: "Mar 15, 2025"
+      },
+      {
+        title: "Dan Da Dan Episode 12 Review",
+        rating: "8.9",
+        image: "https://picsum.photos/id/201/600/400",
+        excerpt: "The perfect blend of comedy, horror, and romance. This might be the most fun anime of the year.",
+        genre: "Comedy • Supernatural",
+        date: "Mar 14, 2025"
+      },
+      {
+        title: "Blue Box - A Sports Anime Masterpiece?",
+        rating: "8.2",
+        image: "https://picsum.photos/id/237/600/400",
+        excerpt: "Finally, a sports anime that understands romance and character growth.",
+        genre: "Romance • Sports",
+        date: "Mar 12, 2025"
+      },
+      {
+        title: "Re:Zero Season 3 - Worth the Wait?",
+        rating: "9.1",
+        image: "https://picsum.photos/id/180/600/400",
+        excerpt: "Subaru's suffering continues in the best way possible.",
+        genre: "Isekai • Drama",
+        date: "Mar 10, 2025"
+      }
+    ];
+
+    const grid = document.getElementById('reviews-grid');
+    reviews.forEach(review => {
+      grid.innerHTML += `
+        <div class="bg-zinc-900 rounded-2xl overflow-hidden card-hover border border-zinc-800">
+          <img src="${review.image}" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs uppercase tracking-widest text-violet-400">${review.genre}</span>
+              <span class="bg-zinc-800 text-emerald-400 text-sm font-bold px-3 py-1 rounded-xl">${review.rating}</span>
+            </div>
+            <h3 class="text-xl font-semibold mb-2 line-clamp-2">${review.title}</h3>
+            <p class="text-zinc-400 text-sm mb-4 line-clamp-3">${review.excerpt}</p>
+            <div class="text-xs text-zinc-500">${review.date}</div>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
